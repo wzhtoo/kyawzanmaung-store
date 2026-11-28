@@ -1,0 +1,40 @@
+{
+  "name": "kyawzanmaung-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w shared && concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
+    "build:frontend": "npm run build -w shared && npm run build -w frontend",
+    "build:backend": "npm run build -w shared && npm run build -w backend",
+    "typecheck": "npm run build -w shared && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "audit:duplicates": "jscpd frontend/src backend/src shared/src --min-lines 10 --min-tokens 80 --threshold 2 --reporters console",
+    "check:legacy": "es-check es5 \"frontend/dist/assets/*legacy*.js\"",
+    "check": "npm run typecheck && npm test && npm run audit:duplicates && npm run build && npm run check:legacy"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.2.1",
+    "es-check": "^9.5.0",
+    "jscpd": "^4.0.5",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "supertest": "^7.1.4",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}

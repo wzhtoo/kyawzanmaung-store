@@ -1,0 +1,32 @@
+{
+  "name": "@kzm/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/poppins": "^5.2.7",
+    "@fontsource/raleway": "^5.2.7",
+    "@kzm/shared": "1.0.0",
+    "@mui/material": "5.18.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "whatwg-fetch": "^3.6.20",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.27",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "terser": "^5.44.1",
+    "vite": "^7.3.8"
+  }
+}
